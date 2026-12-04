@@ -27,7 +27,7 @@ from mcp import StdioServerParameters  # noqa: E402
 load_dotenv(override=True)
 os.environ.setdefault("GOOGLE_GENAI_USE_VERTEXAI", "FALSE")
 
-MODEL = "gemini-flash-lite-latest"
+MODEL = "gemini-3.1-flash-lite"
 WORKSPACE = Path(__file__).resolve().parent / "workspace"
 WORKSPACE.mkdir(exist_ok=True)
 

@@ -30,7 +30,7 @@ if TASK_ID is not None:
 
 from dotenv import load_dotenv  # noqa: E402
 from agno.agent import Agent  # noqa: E402
-from agno.models.openai.like import OpenAILike  # noqa: E402
+from agno.models.openai import OpenAIChat  # noqa: E402
 from agno.tools.mcp import MCPTools  # noqa: E402
 from mcp import StdioServerParameters  # noqa: E402
 
@@ -52,8 +52,7 @@ GOAL = "Read notes.txt, translate its contents into natural Spanish, and write t
 # the shared site (the board file's folder) when working a Day 5 task.
 WORK_DIR = WORKSPACE if TASK_ID is None else Path(sys.argv[2]).resolve().parent
 
-# Gemini, through its OpenAI-compatible endpoint
-model = OpenAILike(id=MODEL, base_url="https://generativelanguage.googleapis.com/v1beta/openai/", api_key=os.environ["GEMINI_API_KEY"])
+model = OpenAIChat(id=MODEL, base_url="https://generativelanguage.googleapis.com/v1beta/openai/", api_key=os.environ["GEMINI_API_KEY"])
 
 
 def show_todos() -> list[dict]:

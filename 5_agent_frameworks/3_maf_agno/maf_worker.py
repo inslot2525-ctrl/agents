@@ -44,8 +44,7 @@ GOAL = "Read notes.txt, translate its contents into natural Spanish, and write t
 # the shared site (the board file's folder) when working a Day 5 task.
 WORK_DIR = WORKSPACE if TASK_ID is None else Path(sys.argv[2]).resolve().parent
 
-# Gemini, through MAF's native Gemini client (agent-framework-gemini)
-client = GeminiChatClient(model=MODEL, api_key=os.environ["GEMINI_API_KEY"])
+client = GeminiChatClient(model=MODEL)
 
 
 def show_todos() -> list[dict]:
