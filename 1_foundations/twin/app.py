@@ -4,12 +4,14 @@ from tools import tools, handle_tool_calls
 from styles import CSS, JS, EXAMPLES
 from dotenv import load_dotenv
 import gradio as gr
+import os
 
 load_dotenv(override=True)
 
-MODEL_NAME = "gpt-5.4-mini"
+MODEL_NAME = "gemini-flash-lite-latest"
 
-openai = OpenAI()
+# Gemini, through its OpenAI-compatible endpoint
+openai = OpenAI(base_url="https://generativelanguage.googleapis.com/v1beta/openai/", api_key=os.getenv("GEMINI_API_KEY"))
 
 system = [{"role": "system", "content": TWIN_SYSTEM_PROMPT}]
 

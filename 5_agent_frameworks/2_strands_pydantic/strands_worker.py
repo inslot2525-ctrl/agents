@@ -29,7 +29,7 @@ if TASK_ID is not None:
 
 from dotenv import load_dotenv  # noqa: E402
 from strands import Agent, tool  # noqa: E402
-from strands.models.openai import OpenAIModel  # noqa: E402
+from strands.models.gemini import GeminiModel  # noqa: E402
 from strands.tools.mcp import MCPClient  # noqa: E402
 from mcp import stdio_client, StdioServerParameters  # noqa: E402
 
@@ -37,14 +37,15 @@ import board  # noqa: E402
 
 load_dotenv(override=True)
 
-MODEL = os.environ.get("WORKER_MODEL", "gpt-5.4-mini")
+MODEL = os.environ.get("WORKER_MODEL", "gemini-flash-lite-latest")
 WORKSPACE = Path(__file__).resolve().parent / "workspace"
 GOAL = "Read notes.txt, translate its contents into natural Spanish, and write the Spanish to spanish.txt."
 # Where the file tools may write: this worker's own workspace when standalone, or
 # the shared site (the board file's folder) when working a Day 5 task.
 WORK_DIR = WORKSPACE if TASK_ID is None else Path(sys.argv[2]).resolve().parent
 
-model = OpenAIModel(client_args={"api_key": os.environ["OPENAI_API_KEY"]}, model_id=MODEL)
+# Gemini, through Strands' native Gemini model
+model = GeminiModel(client_args={"api_key": os.environ["GEMINI_API_KEY"]}, model_id=MODEL)
 
 
 @tool

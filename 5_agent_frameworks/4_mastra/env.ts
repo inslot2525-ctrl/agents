@@ -24,3 +24,6 @@ function findEnv(start = process.cwd()): string | undefined {
 }
 
 config({ path: findEnv(), override: true, quiet: true });
+
+// Mastra's "google/..." models read GOOGLE_GENERATIVE_AI_API_KEY; reuse the course's GEMINI_API_KEY for it.
+process.env.GOOGLE_GENERATIVE_AI_API_KEY ??= process.env.GEMINI_API_KEY;

@@ -4,7 +4,9 @@ import os
 from dotenv import load_dotenv
 load_dotenv(override=True)
 
-MODEL_NAME = os.getenv("DEFAULT_MODEL_NAME", "gpt-5.4-mini")
+from gemini_setup import DEFAULT_MODEL
+
+MODEL_NAME = os.getenv("DEFAULT_MODEL_NAME", DEFAULT_MODEL)
 HOW_MANY_SEARCHES = int(os.getenv("HOW_MANY_SEARCHES", 5))
 
 

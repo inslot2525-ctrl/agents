@@ -28,6 +28,8 @@ if TASK_ID is not None:
 
 from dotenv import load_dotenv  # noqa: E402
 from pydantic_ai import Agent  # noqa: E402
+from pydantic_ai.models.google import GoogleModel  # noqa: E402
+from pydantic_ai.providers.google import GoogleProvider  # noqa: E402
 from pydantic_ai.mcp import MCPToolset  # noqa: E402
 from fastmcp.client.transports import StdioTransport  # noqa: E402
 
@@ -35,7 +37,11 @@ import board  # noqa: E402
 
 load_dotenv(override=True)
 
-MODEL = f"openai-chat:{os.environ.get('WORKER_MODEL', 'gpt-5.4-mini')}"
+# Gemini, through Pydantic AI's native Google model
+MODEL = GoogleModel(
+    os.environ.get("WORKER_MODEL", "gemini-flash-lite-latest"),
+    provider=GoogleProvider(api_key=os.environ["GEMINI_API_KEY"]),
+)
 WORKSPACE = Path(__file__).resolve().parent / "workspace"
 GOAL = "Read notes.txt, translate its contents into natural Spanish, and write the Spanish to spanish.txt."
 # Where the file tools may write: this worker's own workspace when standalone, or

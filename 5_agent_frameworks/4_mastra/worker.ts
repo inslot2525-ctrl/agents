@@ -68,7 +68,7 @@ const worker = new Agent({
   id: "worker",
   name: "Worker",
   instructions: INSTRUCTIONS,
-  model: "openai/" + (process.env.WORKER_MODEL ?? "gpt-5.4-mini"),
+  model: "google/" + (process.env.WORKER_MODEL ?? "gemini-flash-lite-latest"),
   tools: { ...boardTools, ...(await filesystem.listTools()) },
 });
 

@@ -2,7 +2,7 @@ from .traders import Trader
 from typing import List
 import asyncio
 from .tracers import LogTracer
-from agents import add_trace_processor
+from agents import set_trace_processors
 from .market import is_market_open
 from dotenv import load_dotenv
 import os
@@ -27,8 +27,8 @@ if USE_MANY_MODELS:
     ]
     short_model_names = ["GPT 5.5", "DeepSeek V4", "Gemini 3.5 Flash", "Grok 4.3"]
 else:
-    model_names = ["gpt-5.4-mini"] * 4
-    short_model_names = ["GPT 5.4 mini"] * 4
+    model_names = ["gemini-flash-lite-latest"] * 4
+    short_model_names = ["Gemini Flash Lite"] * 4
 
 
 def create_traders() -> List[Trader]:
@@ -39,7 +39,7 @@ def create_traders() -> List[Trader]:
 
 
 async def run_every_n_minutes():
-    add_trace_processor(LogTracer())
+    set_trace_processors([LogTracer()])  # log traces locally only; uploading to OpenAI needs an OpenAI key
     traders = create_traders()
     while True:
         if RUN_EVEN_WHEN_MARKET_IS_CLOSED or is_market_open():

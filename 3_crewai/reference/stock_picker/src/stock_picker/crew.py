@@ -1,9 +1,25 @@
+import os
+from functools import cache
 from crewai import Agent, Crew, Process, Task
+from crewai.memory.unified_memory import Memory
 from crewai.project import CrewBase, agent, crew, task
 from crewai.agents.agent_builder.base_agent import BaseAgent
 from pydantic import BaseModel, Field
 from crewai_tools import SerperDevTool
 from .tools.push_tool import send_push_notification
+
+
+@cache
+def gemini_memory() -> Memory:
+    """One shared memory that uses Gemini for its analysis LLM and its embeddings
+    (CrewAI's default memory uses OpenAI for both)."""
+    return Memory(
+        llm="gemini/gemini-flash-lite-latest",
+        embedder={
+            "provider": "google-vertex",  # this provider supports Gemini API keys via the google-genai SDK
+            "config": {"model_name": "gemini-embedding-001", "api_key": os.getenv("GEMINI_API_KEY")},
+        },
+    )
 
 
 class TrendingCompany(BaseModel):
@@ -37,17 +53,17 @@ class StockPicker():
     @agent
     def trending_company_finder(self) -> Agent:
         return Agent(config=self.agents_config['trending_company_finder'],
-                     tools=[SerperDevTool()], memory=True)
+                     tools=[SerperDevTool()], memory=gemini_memory())
     
     @agent
     def financial_researcher(self) -> Agent:
         return Agent(config=self.agents_config['financial_researcher'],
-                     tools=[SerperDevTool()], memory=True)
+                     tools=[SerperDevTool()], memory=gemini_memory())
 
     @agent
     def stock_picker(self) -> Agent:
         return Agent(config=self.agents_config['stock_picker'], 
-                     tools=[send_push_notification], memory=True)
+                     tools=[send_push_notification], memory=gemini_memory())
     
     @task
     def find_trending_companies(self) -> Task:
@@ -85,7 +101,7 @@ class StockPicker():
             tasks=self.tasks, 
             process=Process.hierarchical,
             verbose=True,
-            memory=True,
+            memory=gemini_memory(),
             tracing=True,
             manager_agent=manager
         )
